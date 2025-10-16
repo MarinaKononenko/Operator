@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шаблоны ответов для операторов</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <style>
+        :root {
+            --primary-color: #4880EC;
+            --secondary-color: #F5679B;
+            --accent-color: #FF9E64;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+            --border-radius: 10px;
+            --transition: all 0.3s ease;
+            --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: var(--gradient);
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 20px rgba(72, 128, 236, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .tabs-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .tabs-header {
+            display: flex;
+            flex-wrap: wrap;
+            background-color: var(--light-color);
+            border-bottom: 1px solid #e1e4e8;
+        }
+
+        .tab-button {
+            padding: 16px 25px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--dark-color);
+            transition: var(--transition);
+            position: relative;
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .tab-button:hover {
+            background-color: rgba(255, 255, 255, 0.7);
+            color: var(--primary-color);
+        }
+
+        .tab-button.active {
+            color: var(--primary-color);
+            background-color: white;
+            font-weight: 600;
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .template-item {
+            margin-bottom: 25px;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            background-color: var(--light-color);
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .template-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient);
+        }
+
+        .template-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .template-title::before {
+            content: '✦';
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+
+        .template-text {
+            white-space: pre-line;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid var(--secondary-color);
+        }
+
+        .color-table {
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .color-table img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 2px solid #e1e4e8;
+        }
+
+        .table-caption {
+            margin-top: 10px;
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .copy-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            box-shadow: 0 4px 10px rgba(72, 128, 236, 0.3);
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(72, 128, 236, 0.4);
+        }
+
+        .copy-btn.copied {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+        }
+
+        .search-container {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e1e4e8;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(72, 128, 236, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            color: #666;
+            font-size: 0.9rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .tab-button {
+                min-width: 100px;
+                padding: 14px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .tab-content {
+                padding: 20px;
+            }
+            
+            .template-item {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Шаблоны ответов для операторов</h1>
+            <p class="subtitle">Быстрый доступ к стандартным ответам для клиентов</p>
+        </header>
+
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Поиск по шаблонам...">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <div class="tabs-container">
+            <div class="tabs-header">
+                <button class="tab-button active" data-tab="production">Производство</button>
+                <button class="tab-button" data-tab="delivery">Доставка</button>
+                <button class="tab-button" data-tab="payment">Оплата</button>
+                <button class="tab-button" data-tab="design">Дизайн</button>
+                <button class="tab-button" data-tab="samples">Образцы</button>
+                <button class="tab-button" data-tab="contacts">Контакты</button>
+            </div>
+
+            <div class="tabs-content">
+                <!-- Вкладка Производство -->
+                <div class="tab-content active" id="production">
+                    <div class="template-item">
+                        <div class="template-title">Сроки производства</div>
+                        <div class="template-text">Срок изготовления (без учёта доставки) ориентировочно 2-3 рабочих дня. Срок изготовления начинает отсчёт с момента согласования макета и подтверждения оплаты заказа.</div>
+                        <button class="copy-btn">📋 Копировать</button>
+                    </div>
+                    
+                    <div class="template-item">
+                        <div class="template-title">Загруженность производства</div>
+                        <div class="template-text">В связи с высокой загруженностью производства сроки на изготовление силиконовых браслетов были увеличены. Указанный выше срок является актуальным с учетом того, что заказ будет запускаться в печать в день расчета. Если запуск в печать происходит в другой день, то просим дополнительно уточнять информацию о сроках производства.</div>
+                        <button class="copy-btn">📋 Копировать</button>
+                    </div>
+                    
+                    <div class="template-item">
+                        <div class="template-title">Тестовая печать</div>
+                        <div class="template-text">Прежде чем мы сможем взяться за работу над тиражом, а так же рассчитать стоимость и ориентировочные сроки выполнения нанесения, нам нужно провести тестовую печать.
+
+Она покажет, возможно ли нанесение на Вашей продукции при помощи нашего оборудования, насколько качественным и надёжным получается такое нанесение.
+
+Обратите внимание, что тест-печать выполняется с нашими предподготовленными принтами.
+
+Уточните, пожалуйста, готовы ли Вы предоставить 1-2 стакана в качестве образцов для тестовой печати?</div>
+                        <button class="copy-btn">📋 Копировать</button>
+                    </div>
+                </div>
+
+                <!-- Вкладка Доставка -->
+                <div class="tab-content" id="delivery">
+                    <div class="template-item">
+                        <div class="template-title">Задержки в доставке</div>
+                        <div class="template-text">Так же ТК СДЭК предупреждает, что могут возникнуть непредвиденные задержки в доставке из-за возрастающей нагрузки перед праздниками и из-за непредсказуемых погодных условий.
+
+При возникновении задержки и отклонения от срока доставки, к сожалению, мы не сможем повлиять на действия перевозчика. Ответственность за доставку груза несёт транспортная служба.</div>
+                        <button class="copy-btn">📋 Копировать</button>
+                    </div>
+                    
+                    <div class="template-item">
+                        <div class="template-title">Доставка по Москве и СПб</div>
+                        <div class="template-text">Доставка по Москве (в пределах МКАД) или по Санкт-Петербургу (в пределах выделенной на скриншоте зоны) осуществляется сторонними курьерскими и обойдётся в 500 руб.
+
+По времени доставка по Москве может занять 1-3 рабочих дня, по Санкт-Петербургу - около 2-3 рабочих дней.</div>
+                        <button class="copy-btn">📋 Копировать</button>
+                    </div>
+                    
+                    <div class="template-item">
+                        <div class="template-title">Самовывоз</div>
+                        <div class="template-text">Самовывозом заказ можно забрать непосредственно с производства, по адресу: Видное (МО), Каширское шоссе, строение 228.
+
+По этому адресу заказы можно забирать даже в день готовности, с 16:00 до 17:30.</div>
+                        <button class="copy-btn">📋 Копировать</button>
+                    </div>
+                </div>
+
+                <!-- Вкладка Оплата -->
+                <div class="tab-content" id="payment">
+                    <div class="template-item">
+                        <div class="template-title">Предоплата</div>
+                        <div class="template-text">Мы работаем по 100% предоплате и, к сожалению, у нас на производстве нет кассы для того, чтобы хранить наличные.
+
+Оплата заказа от физ.лица возможна онлайн (эквайринг). После оформления заказа на образцы - он будет передан в работу менеджерам. Менеджер сформирует и направит на Вашу электронную почту ссылку для оплаты.</div>
+                        <button class="copy-btn">📋 Копировать</button>
+                    </div>
+                    
+                 
+                    </div>
+                </div>
+
+                <!-- Вкладка Дизайн -->
+                <div class="tab-content" id="design">
+                    <div class="template-item">
+                        <div class="template-title">Форматы файлов</div>
+                        <div class="template-text">Файлы с информацией по нанесению желательны в векторном формате (cdr, ai, eps), в кривых.
+
+Подскажите, будет ли у Вас возможность прислать файл в таком виде?</div>
+                        <button class="copy-btn">📋 Копировать</button>
+                    </div>
+                    
+                    <div class="template-item">
+                        <div class="template-title">Цвета печати</div>
+                        <div class="template-text">Обращаем Ваше внимание, что шелкография на силиконовых браслетах выполняется только определенными цветами из имеющейся палитры. Таблица используемых при печати цветов во вложении.
+
+Уточните, пожалуйста, какой из представленных цветов печати подойдёт?</div>
+                        <div class="color-table">
+                            <img src="images/silicon_colors.PNG" alt="Таблица цветов для шелкографии на силиконовых браслетах">
+                            <div class="table-caption">Таблица используемых при печати цветов</div>
+                        </div>
+                        <button class="copy-btn">📋 Копировать текст</button>
+                    </div>
+                    
+                    <div class="template-item">
+                        <div class="template-title">Шрифты</div>
+                        <div class="template-text">Файл со шрифтом можно найти при помощи удобного Вам поисковика и скачать, а после направить файл со шрифтом в формате otf или ttf нам.
+
+Либо можно просто указать название предпочтительного шрифта и прописать текст, фразу, которую нужно нанести на продукции этим шрифтом. Обратите внимание, что указываемый шрифт должен быть в свободном доступе, бесплатным, чтобы мы могли его самостоятельно скачать.</div>
+                        <button class="copy-btn">📋 Копировать</button>
+                    </div>
+                </div>
+
+                <!-- Вкладка Образцы -->
+                <div class="tab-content" id="samples">
+                    <div class="template-item">
+                        <div class="template-title">Получение образцов</div>
+                        <div class="template-text">Отложили на Ваше имя образцы силиконовых браслетов из наличия. Данные образцы со случайным нанесением и их можно забрать сегодня.
+
+Отложенные образцы силиконовых браслетов бесплатны.
+
+Забрать образцы можно по адресу: г. Видное (МО), Каширское шоссе, строение 228.
+
+Приехать можно в любое удобное время в будние дни с 10:00 до 17:30 (просим не опаздывать).</div>
+                        <button class="copy-btn">📋 Копировать</button>
+                    </div>
+                </div>
+
+                <!-- Вкладка Контакты -->
+                <div class="tab-content" id="contacts">
+                    <div class="template-item">
+                        <div class="template-title">Основные контакты</div>
+                        <div class="template-text">Контактный телефон для звонков: 8 499 495 45 16;
+
+Написать сообщение можно по номеру: +7 925 11 33 111 (данный номер только для сообщений).</div>
+                        <button class="copy-btn">📋 Копировать</button>
+                    </div>
+                    
+                    <div class="template-item">
+                        <div class="template-title">Контакты для связи</div>
+                        <div class="template-text">Благодарим за уточнение!
+Специалист должен быть на месте в понедельник после 14 часов.
+Для уточнения деталей можно перезвонить по номеру 8 (800) 555-96-12 добавочный 991 -- Елена Петрова.
+
+Наш адрес: Софийская улица, д. 6, к. 8, 10 этаж, офис 240 (БЦ «Полис центр»).</div>
+                        <button class="copy-btn">📋 Копировать</button>
+                    </div>
+                    
+                    <div class="template-item">
+                        <div class="template-title">Адреса офисов</div>
+                        <div class="template-text">Видное (МО), Каширское шоссе, строение 228
+
+Софийская, д. 6, к. 8 (БЦ «Полис Центр»)
+
+Адрес розничного магазина: Москва, Каширское шоссе, 61Г, 3 этаж (ТЦ «Каширская Плаза»)
+
+Адрес офиса: Москва, Новоданиловская набережная, д. 6, корп. 1, 2 этаж, офис 2 (БЦ «Данилов Плаза»)</div>
+                        <button class="copy-btn">📋 Копировать</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Система шаблонов ответов для операторов | Обновлено: 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Переключение вкладок
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabId = button.getAttribute('data-tab');
+                    
+                    // Убираем активный класс у всех кнопок и контента
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Добавляем активный класс к текущей кнопке и контенту
+                    button.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Функция копирования текста
+            const copyButtons = document.querySelectorAll('.copy-btn');
+            
+            copyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const templateItem = this.parentElement;
+                    const templateText = templateItem.querySelector('.template-text').textContent;
+                    
+                    navigator.clipboard.writeText(templateText).then(() => {
+                        // Визуальная обратная связь
+                        const originalText = this.innerHTML;
+                        this.innerHTML = '✓ Скопировано!';
+                        this.classList.add('copied');
+                        
+                        setTimeout(() => {
+                            this.innerHTML = originalText;
+                            this.classList.remove('copied');
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Ошибка копирования: ', err);
+                        alert('Не удалось скопировать текст. Попробуйте еще раз.');
+                    });
+                });
+            });
+            
+            // Поиск по шаблонам
+            const searchInput = document.querySelector('.search-input');
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const templateItems = document.querySelectorAll('.template-item');
+                
+                templateItems.forEach(item => {
+                    const title = item.querySelector('.template-title').textContent.toLowerCase();
+                    const text = item.querySelector('.template-text').textContent.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || text.includes(searchTerm)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
